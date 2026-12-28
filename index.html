@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu cofrinho</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='black'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-weight='bold' font-size='50' text-anchor='middle' fill='%233ddc7f'%3ER$%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e3f7e9;--card:#d2f0dc;--ink:#000;--soft:#0b3d20;--line:#2f8f55;--on:#0b6b34;--onink:#e3f7e9;--gold:#063d1d;--barra:#22a857}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--card:#06200f;--ink:#d9ffe6;--soft:#93d9ab;--line:#1f7a45;--on:#3ddc7f;--onink:#000;--gold:#b6ffcf;--barra:#17703c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.2rem/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+p{margin:6px 0}
+.painel{background:var(--on);color:var(--onink);border-radius:20px;padding:18px;text-align:center}
+#total{font-size:clamp(2.8rem,14vw,4rem);font-weight:700;line-height:1.15}
+progress{width:100%;height:16px;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--bg)}
+progress::-webkit-progress-bar{background:var(--bg)}
+progress::-webkit-progress-value{background:var(--barra)}
+progress::-moz-progress-bar{background:var(--barra)}
+button,label.btn{font:700 1.2rem "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;min-height:60px;padding:10px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.35}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.duas button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+#grade button{min-height:84px;font-size:1.6rem}
+#grade small{display:block;font-size:.85rem;font-weight:400}
+#pagina,#aviso{text-align:center}
+#aviso{font-weight:700}
+details{margin-top:28px;color:var(--soft)}
+summary{padding:12px 0}
+label.btn{display:flex;align-items:center;justify-content:center;text-align:center}
+dialog{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;width:min(90vw,360px);text-align:center}
+dialog button{display:block;width:100%;margin-top:12px}
+dialog button[value=sim]{background:var(--on);color:var(--onink);border-color:var(--on)}
+
+:root{--vidro:rgba(210,240,220,.7);--brilho:rgba(160,235,185,.8);--painel:rgba(8,92,45,.9)}
+@media (prefers-color-scheme:dark){:root{--vidro:rgba(10,52,27,.6);--brilho:rgba(120,255,170,.2);--painel:rgba(61,220,127,.92)}}
+body{min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 15%,rgba(34,197,94,.45),transparent 40%),radial-gradient(circle at 95% 45%,rgba(16,120,60,.4),transparent 42%),radial-gradient(circle at 20% 92%,rgba(134,239,172,.3),transparent 40%)}
+button,label.btn,dialog,.painel{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 var(--brilho),0 8px 22px rgba(0,0,0,.2)}
+button,label.btn,dialog{background:var(--vidro)}
+.painel{background:var(--painel);border:1px solid var(--brilho)}
+button,label.btn{transition:transform .15s,background-color .25s,color .25s,opacity .25s}
+button:not(:disabled):active,label.btn:active{transform:scale(.94)}
+progress{transition:all .4s}
+#grade button{animation:entra .35s ease-out backwards}
+#grade button:nth-child(3n+2){animation-delay:.05s}
+#grade button:nth-child(3n){animation-delay:.1s}
+dialog[open]{animation:surge .25s ease-out}
+dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+@keyframes surge{from{opacity:0;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="painel">
+  <p>Você já guardou</p>
+  <div id="total" aria-live="polite"></div>
+  <progress id="barra" max="9000" aria-label="Progresso da meta"></progress>
+  <p id="resumo"></p>
+</section>
+<p id="aviso" role="status"></p>
+<div class="duas">
+  <button id="abaFalta"></button>
+  <button id="abaGuardei"></button>
+</div>
+<p id="instrucao"></p>
+<div id="grade"></div>
+<p id="pagina"></p>
+<div class="duas">
+  <button id="antes">‹ Voltar</button>
+  <button id="depois">Ver mais ›</button>
+</div>
+<details>
+  <summary>Cópia de segurança</summary>
+  <div class="duas">
+    <button id="exportar">Baixar cópia</button>
+    <label class="btn">Restaurar cópia<input id="importar" type="file" accept=".json" hidden></label>
+  </div>
+</details>
+</main>
+<dialog id="caixa">
+  <form method="dialog">
+    <p id="pergunta"></p>
+    <button value="sim" id="sim"></button>
+    <button value="nao" autofocus>Não, voltar</button>
+  </form>
+</dialog>
+<script>
+const CHAVE='cofrinho134', META=9000, MAX=134, POR_PAGINA=12;
+const $=id=>document.getElementById(id);
+const reais=v=>'R$ '+v.toLocaleString('pt-BR');
+let marcados={}, podeSalvar=true, aba='falta', pagina=0;
+
+function limpar(obj){
+  if(!obj||typeof obj!=='object'||Array.isArray(obj)) throw new Error('formato');
+  return Object.fromEntries(Object.entries(obj).filter(([n])=>Number.isInteger(+n)&&+n>=1&&+n<=MAX));
+}
+try{
+  const salvo=localStorage.getItem(CHAVE);
+  if(salvo) marcados=limpar(JSON.parse(salvo));
+}catch(e){
+  podeSalvar=false;
+  $('aviso').textContent='Não consegui ler os dados salvos. Restaure uma cópia de segurança.';
+}
+function mudar(mensagem){
+  $('aviso').textContent=mensagem;
+  if(!podeSalvar){ $('aviso').textContent='Atenção: nada está sendo salvo.'; }
+  else try{ localStorage.setItem(CHAVE,JSON.stringify(marcados)); }
+  catch(e){ $('aviso').textContent='Atenção: não foi possível salvar neste celular.'; }
+  atualizar();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    $('total').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
+}
+function confirmar(texto,botao,acao){
+  const d=$('caixa');
+  $('pergunta').textContent=texto;
+  $('sim').textContent=botao;
+  d.returnValue='';
+  d.onclose=()=>{ if(d.returnValue==='sim') acao(); };
+  d.showModal();
+}
+function tocar(n){
+  if(n in marcados){
+    confirmar('Quer desfazer o depósito de '+reais(n)+'?','Sim, desfazer',()=>{delete marcados[n];mudar(reais(n)+' voltou para “Falta”.');});
+  }else{
+    confirmar('Você guardou '+reais(n)+'?','Sim, guardei',()=>{marcados[n]=new Date().toISOString();mudar('✓ Pronto! '+reais(n)+' guardado.');});
+  }
+}
+function atualizar(){
+  const todos=Array.from({length:MAX},(_,i)=>i+1);
+  const feitos=todos.filter(n=>n in marcados), faltam=todos.filter(n=>!(n in marcados));
+  const total=feitos.reduce((s,n)=>s+n,0);
+  $('total').textContent=reais(total);
+  $('barra').value=Math.min(total,META);
+  $('resumo').textContent=total>=META?'Parabéns, você chegou à meta!':'Faltam '+reais(META-total)+' para '+reais(META);
+  $('abaFalta').textContent='Falta ('+faltam.length+')';
+  $('abaGuardei').textContent='Já guardei ('+feitos.length+')';
+  $('abaFalta').setAttribute('aria-pressed',String(aba==='falta'));
+  $('abaGuardei').setAttribute('aria-pressed',String(aba==='guardei'));
+  const lista=aba==='falta'?faltam:feitos;
+  const paginas=Math.max(1,Math.ceil(lista.length/POR_PAGINA));
+  pagina=Math.min(pagina,paginas-1);
+  $('instrucao').textContent=!lista.length?(aba==='falta'?'Você marcou todos os valores!':'Nenhum depósito marcado ainda.'):(aba==='falta'?'Toque no valor que você guardou:':'Para desfazer, toque no valor:');
+  $('grade').replaceChildren(...lista.slice(pagina*POR_PAGINA,(pagina+1)*POR_PAGINA).map(n=>{
+    const b=document.createElement('button');
+    b.textContent=n;
+    b.setAttribute('aria-label',reais(n));
+    if(aba==='guardei'){
+      const s=document.createElement('small');
+      s.textContent='✓ '+new Date(marcados[n]).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+      b.appendChild(s);
+      b.removeAttribute('aria-label');
+    }
+    b.onclick=()=>tocar(n);
+    return b;
+  }));
+  $('pagina').textContent='Página '+(pagina+1)+' de '+paginas;
+  $('antes').disabled=pagina===0;
+  $('depois').disabled=pagina===paginas-1;
+}
+$('abaFalta').onclick=()=>{aba='falta';pagina=0;atualizar();};
+$('abaGuardei').onclick=()=>{aba='guardei';pagina=0;atualizar();};
+$('antes').onclick=()=>{pagina--;atualizar();};
+$('depois').onclick=()=>{pagina++;atualizar();};
+$('exportar').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(marcados)],{type:'application/json'}));
+  a.download='cofrinho-backup.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('importar').onchange=async e=>{
+  const arq=e.target.files[0];
+  e.target.value='';
+  if(!arq) return;
+  try{
+    const novo=limpar(JSON.parse(await arq.text()));
+    confirmar('Trocar as marcações atuais pelas '+Object.keys(novo).length+' da cópia?','Sim, restaurar',()=>{marcados=novo;podeSalvar=true;mudar('Cópia restaurada.');});
+  }catch(err){ $('aviso').textContent='Esse arquivo não é uma cópia do cofrinho.'; }
+};
+atualizar();
+</script>
+</body>
+</html>
